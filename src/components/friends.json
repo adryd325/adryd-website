@@ -117,7 +117,7 @@
   {
     "88x31": "skip.png",
     "alt": "gay men aren't real",
-    "href": "//slice.zone",
+    "href": "//skip.house",
     "order": 50
   },
   {
@@ -326,5 +326,23 @@
     "href": "//imsarah.ca/",
     "name": "sarah",
     "order": 50
+  },
+  {
+    "href": "//grasswren.net/",
+    "order": 50,
+    "alt": "lilac",
+    "88x31": "lilac.png"
+  },
+  {
+    "href": "//himejoshi.org/",
+    "order": 50,
+    "alt": "himejoshi.org",
+    "88x31": "halley.png"
+  },
+    {
+    "href": "//nshd.cc/",
+    "order": 50,
+    "alt": "47148",
+    "88x31": "47148.png"
   }
 ]
