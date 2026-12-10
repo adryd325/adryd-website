@@ -3,10 +3,10 @@
 var nekoEl = document.createElement("div");
 
 function neko() {
-  var header = document.getElementById("header")
+  var header = document.getElementById("header");
 
   var scroll = window.scrollY;
-  var headerPos = header.getBoundingClientRect()
+  var headerPos = header.getBoundingClientRect();
   var nekoPosX = headerPos.right + 18;
   var nekoPosY = headerPos.bottom - 28 + scroll;
 
@@ -19,23 +19,31 @@ function neko() {
   var justAwake = false;
 
   // please use data-neko="true" on your A elements that link to another site with oneko-webring.js instead of this
-  var nekoSites = [
-    "localhost",
-  ];
+  var nekoSites = ["localhost"];
 
   try {
     var searchParams = location.search
       .replace("?", "")
       .split("&")
-      .map(function (keyvaluepair) { return keyvaluepair.split("=") });
+      .map(function (keyvaluepair) {
+        return keyvaluepair.split("=");
+      });
     // This is so much repeated code, I don't like it
-    tmp = searchParams.find(function (a) { return a[0] == "catx" });
+    tmp = searchParams.find(function (a) {
+      return a[0] == "catx";
+    });
     if (tmp && tmp[1]) nekoPosX = parseInt(tmp[1]);
-    tmp = searchParams.find(function (a) { return a[0] == "caty" });
+    tmp = searchParams.find(function (a) {
+      return a[0] == "caty";
+    });
     if (tmp && tmp[1]) nekoPosY = parseInt(tmp[1]);
-    tmp = searchParams.find(function (a) { return a[0] == "catdx" });
+    tmp = searchParams.find(function (a) {
+      return a[0] == "catdx";
+    });
     if (tmp && tmp[1]) mousePosX = parseInt(tmp[1]);
-    tmp = searchParams.find(function (a) { return a[0] == "catdy" });
+    tmp = searchParams.find(function (a) {
+      return a[0] == "catdy";
+    });
     if (tmp && tmp[1]) mousePosY = parseInt(tmp[1]);
     if (tmp && tmp[1]) sleeping = false;
   } catch (e) {
@@ -67,7 +75,11 @@ function neko() {
       target.dataset.neko
     ) {
       newLocation.searchParams.append("catx", Math.floor(nekoPosX));
-      newLocation.searchParams.append("caty", Math.floor(nekoPosY - scroll));
+      if (sleeping) {
+        newLocation.searchParams.append("caty", Math.floor(nekoPosY - scroll));
+      } else {
+        newLocation.searchParams.append("caty", Math.floor(nekoPosY));
+      }
       newLocation.searchParams.append("catdx", Math.floor(mousePosX));
       newLocation.searchParams.append("catdy", Math.floor(mousePosY));
       event.preventDefault();
@@ -83,7 +95,7 @@ function neko() {
 
   function onResize() {
     if (sleeping) {
-      headerPos = header.getBoundingClientRect()
+      headerPos = header.getBoundingClientRect();
       nekoPosX = headerPos.right + 18;
       nekoPosY = headerPos.bottom - 28 + scroll;
       nekoEl.style.left = nekoPosX - 16 + "px";
@@ -91,10 +103,12 @@ function neko() {
     }
   }
   window.addEventListener("resize", onResize);
-  setTimeout(function () { onResize() }, 500)
+  setTimeout(function () {
+    onResize();
+  }, 500);
 
   var resizeObserver = new ResizeObserver(function (entries) {
-    onResize()
+    onResize();
   });
 
   resizeObserver.observe(header);
@@ -163,8 +177,8 @@ function neko() {
     NW: [
       [-1, 0],
       [-1, -1],
-    ]
-  }
+    ],
+  };
 
   function init() {
     nekoEl.id = "oneko";
@@ -188,14 +202,14 @@ function neko() {
       justAwake = true;
       idleAnimation = null;
       idvarime = 999;
-      nekoPosY -= scroll
+      nekoPosY -= scroll;
       nekoEl.style.left = nekoPosX - 16 + "px";
       nekoEl.style.top = nekoPosY - 16 + "px";
       nekoEl.style.pointerEvents = "none";
       nekoEl.style.cursor = "pointer";
       nekoEl.style.position = "fixed";
       resizeObserver.disconnect();
-    }
+    };
     document.body.appendChild(nekoEl);
 
     document.addEventListener("mousemove", function (event) {
@@ -222,13 +236,13 @@ function neko() {
 
   function setSprite(name, frame) {
     var sprite = spriteSets[name][frame % spriteSets[name].length];
-    nekoEl.style.backgroundPosition = (sprite[0] * 32 + "px ") + (sprite[1] * 32) + "px";
+    nekoEl.style.backgroundPosition =
+      sprite[0] * 32 + "px " + sprite[1] * 32 + "px";
   }
 
   function resetIdleAnimation() {
     idleAnimation = null;
     idleAnimationFrame = 0;
-
   }
 
   function idle() {
@@ -255,7 +269,7 @@ function neko() {
       }
       idleAnimation =
         avalibleIdleAnimations[
-        Math.floor(Math.random() * avalibleIdleAnimations.length)
+          Math.floor(Math.random() * avalibleIdleAnimations.length)
         ];
     }
 
@@ -329,17 +343,15 @@ function neko() {
   }
 
   init();
-};
+}
 
 try {
-  neko()
+  neko();
 } catch (e) {
   try {
     document.body.removeChild(nekoEl);
-  } catch (e) {
-
-  }
+  } catch (e) {}
   var script = document.createElement("script");
   script.src = "/static/neko/neko-compat.js";
-  document.body.appendChild(script)
+  document.body.appendChild(script);
 }
