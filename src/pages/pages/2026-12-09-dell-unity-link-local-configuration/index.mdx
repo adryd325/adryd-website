@@ -4,6 +4,7 @@ title: Configuring an annoying Dell SAN
 description: "I got to use reverse engineering tricks and link-local addresses in the real world. Waowwie."
 date: 2026-12-09
 ---
+import { Picture } from 'astro:assets';
 
 I've been reminded that perfection is the enemy of completion so here, have a low effort blog post sitting uncommitted for a little over a month :)
 
@@ -50,7 +51,7 @@ sudo ssh -L "443:[fe80::260:1600:47e0:11a8%enp195s0f3u1c2]:443" adryd@localhost
 
 *I ran this as root cause I want to bind port 443. It would keep redirecting me if I used a different port. I know there are better ways to do this and I don't care*
 
-That would let me access the frontend for the configuration interface but it was erroring trying to connect to <https://1.2.3.4/>. Copying the URL and navigating to it with the host changed to localhost did work. 
+That would let me access the frontend for the configuration interface but it was erroring trying to connect to https://1.2.3.4/. Copying the URL and navigating to it with the host changed to localhost did work. 
 
 <Picture 
   src={import("./_image-3.png")} 
