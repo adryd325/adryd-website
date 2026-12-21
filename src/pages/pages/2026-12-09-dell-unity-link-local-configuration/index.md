@@ -52,8 +52,14 @@ sudo ssh -L "443:[fe80::260:1600:47e0:11a8%enp195s0f3u1c2]:443" adryd@localhost
 
 That would let me access the frontend for the configuration interface but it was erroring trying to connect to <https://1.2.3.4/>. Copying the URL and navigating to it with the host changed to localhost did work. 
 
-![Screenshot of Chrome dev tools showing failed requests to 1.2.3.4](image-3.png)
-![Screenshot of my browser loading the page referenced in the last screenshot successfully if I change 1.2.3.4 to localhost](image-4.png)
+<Picture 
+  src={import("./_image-3.png")} 
+  alt={"Screenshot of Chrome dev tools showing failed requests to 1.2.3.4"}
+/>
+<Picture 
+  src={import("./_image-4.png")} 
+  alt={"Screenshot of my browser loading the page referenced in the last screenshot successfully if I change 1.2.3.4 to localhost"}
+/>
 
 It seems like the client script fetches the backend IP address from `https://localhost/config/runtimeConfig.json` and uses that from then on
 
@@ -69,10 +75,18 @@ It seems like the client script fetches the backend IP address from `https://loc
 
 To solve this I found where in the client script requests were being made, and I added a conditional breakpoint that replaces 1.2.3.4 in the URL with localhost.
 
-![A conditional breakpoint at the start of a function named request. The breakpoint executes l.url=l.url.replace("1.2.3.4", "localhost"); 1==0;](image-5.png)
+![
+
+<Picture 
+  src={import("./_image-5.png")} 
+  alt={'A conditional breakpoint at the start of a function named request. The breakpoint executes l.url=l.url.replace("1.2.3.4", "localhost"); 1==0;'}
+/>
 
 Yay!! I can now access the config interface.
 
-![a screenshot of the fully loaded Dell EMC Unity management utility](image-6.png)
+<Picture 
+  src={import("./_image-6.png")} 
+  alt={"a screenshot of the fully loaded Dell EMC Unity management utility"}
+/>
 
 Turns out it just needed a reboot for the IP address change to apply; but I couldnt find a way to reboot it from the chassis.
