@@ -43,7 +43,7 @@ Our SAN was just not showing up on the network.
 
 I ended up plugging into it directly and using that link local IPv6 address to try to connect to it. I pinged it and it was online at least.
 
-Firefox and Chrome won't let me navigate right to [https://[fe80::260:1600:47e0:11a8]/](https://[fe80::260:1600:47e0:11a8]/) even with the interface specified. Someone on StackOverflow suggested that you can locally forward a TCP port with ssh -L like so:
+Firefox and Chrome won't let me navigate right to https://[fe80::260:1600:47e0:11a8]/ even with the interface specified. Someone on StackOverflow suggested that you can locally forward a TCP port with ssh -L like so:
 
 ```bash
 sudo ssh -L "443:[fe80::260:1600:47e0:11a8%enp195s0f3u1c2]:443" adryd@localhost
@@ -51,7 +51,7 @@ sudo ssh -L "443:[fe80::260:1600:47e0:11a8%enp195s0f3u1c2]:443" adryd@localhost
 
 *I ran this as root cause I want to bind port 443. It would keep redirecting me if I used a different port. I know there are better ways to do this and I don't care*
 
-That would let me access the frontend for the configuration interface but it was erroring trying to connect to https://1.2.3.4/. Copying the URL and navigating to it with the host changed to localhost did work. 
+That would let me access the frontend for the configuration interface but it was erroring trying to connect to https://<span></span>1.2.3.4/. Copying the URL and navigating to it with the host changed to localhost did work. 
 
 <Picture 
   src={import("./_image-3.png")} 
@@ -72,7 +72,7 @@ It seems like the client script fetches the backend IP address from `https://loc
   ...
 }
 ```
-*Response from https://localhost/config/runtimeConfig.json*
+*Response from https://<span></span>localhost/config/runtimeConfig.json*
 
 To solve this I found where in the client script requests were being made, and I added a conditional breakpoint that replaces 1.2.3.4 in the URL with localhost.
 
