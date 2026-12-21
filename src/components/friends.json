@@ -283,7 +283,8 @@
   },
   {
     "href": "//sdomi.pl",
-    "name": "domi",
+    "88x31": "sdomi.bmp",
+    "alt": "sdomi",
     "order": 50
   },
   {
@@ -339,10 +340,15 @@
     "alt": "himejoshi.org",
     "88x31": "halley.png"
   },
-    {
+  {
     "href": "//nshd.cc/",
     "order": 50,
     "alt": "47148",
     "88x31": "47148.png"
+  },
+  {
+    "href": "//marshift.ing/",
+    "order": 50,
+    "name": "marshift"
   }
 ]
