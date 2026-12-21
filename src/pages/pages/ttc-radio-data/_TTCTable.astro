@@ -5,37 +5,136 @@ import { parse as parseCsv } from "csv-parse/sync";
 import fs from "fs";
 import path from "path";
 
-// const tableDataCsv = fs.readFileSync(
-//   path.join(import.meta.dirname, "./_data.csv"),
-// );
-// const footnotesCsv = fs.readFileSync(
-//   path.join(import.meta.dirname, "./_footnotes.csv"),
-// );
+import tableData from "./_data.json";
 
-// const tableData = parseCsv(tableDataCsv);
-// const footnotesData = parseCsv(footnotesCsv).slice(1);
+enum Color {
+  WHITE = "",
+  RED = "red",
+  YELLOW = "yellow",
+  GREEN = "green",
+  GRAY = "gray",
+}
 
-import tableData from "./_data.json"
-import footnotesData from "./_footnotes.json"
+interface Cell {
+  color?: Color;
+  link?: string;
+  text: string;
+  footnote?: number;
+}
 
-const headings = tableData[0];
+interface Row {
+  la: Cell;
+  name: Cell;
+  dl1: Cell;
+  dl2: Cell;
+  dl3: Cell;
+  decoded: Cell;
+  neighborCell: Cell;
+  sms: Cell;
+  location: Cell;
+  subscriberClass: Cell;
+  lastDecodedDate: Cell;
+  // notes: Cell;
+}
 
-const footnotesIndex = headings.findIndex((value) => value == "Footnotes");
-const coordinatesIndex = headings.findIndex((value) => value == "Coordinates");
-const locationIndex = headings.findIndex((value) => value == "Location");
-const renderHead = headings.filter((value, index) => index != footnotesIndex);
+function mkCell(row: IDictionary<string>, idx: string): Cell {
+  return {
+    text: row[idx],
+  };
+}
 
-const body = tableData.slice(1);
+function mkFreqCell(
+  row: IDictionary<string>,
+  textIdx: string,
+  decodedIdx: string,
+) {
+  let color = Color.GRAY;
+  let text = row[textIdx];
+  if (text != "") {
+    color = row[decodedIdx] == "Y" ? Color.GREEN : Color.YELLOW;
+    if (row["Neighbor Cell Discovery"] == "N") {
+      color = Color.RED;
+    }
+  }
+  return {
+    text,
+    color,
+  };
+}
 
-const footnotes = body.map((row) => {
-  let footnotesStr = row[footnotesIndex];
-  if (footnotesStr == "") return [];
-  return footnotesStr.split(" ").map((a) => parseInt(a));
-});
+function mkVerifCell(row: IDictionary<string>, idx: string) {
+  let text = row[idx];
+  let color = Color.RED;
+  if (text == "M") {
+    color = Color.YELLOW;
+  }
+  if (text == "Y") {
+    color = Color.GREEN;
+  }
+  return {
+    text,
+    color,
+  };
+}
 
-const renderBody = body.map((row) =>
-  row.filter((value, index) => index != footnotesIndex),
-);
+interface IDictionary<TValue> {
+  [id: string]: TValue;
+}
+
+const footnotes: Array<string> = [];
+
+const rows = tableData
+  .slice(1)
+  .map((row) => {
+    let obj: IDictionary<string> = {};
+    tableData[0].forEach((key, index) => {
+      // console.log(row)
+      obj[key] = row[index];
+    });
+    return obj;
+  })
+  .map((row) => {
+    // god this is embarassing code. it's 4 am just ship this
+    let footnote;
+    if (row["Notes"] && row["Notes"][0] != "*") {
+      if (footnotes.indexOf(row["Notes"]) != -1) {
+        footnote = footnotes.indexOf(row["Notes"]) + 1;
+      } else {
+        footnote = footnotes.push(row["Notes"]);
+      }
+    }
+
+    let name = row["Name"];
+    if (name == "") {
+      name = "???";
+    }
+
+    let obj: Row = {
+      la: mkCell(row, "LA"),
+      name: {
+        text: name,
+        footnote,
+      },
+      dl1: mkFreqCell(row, "Downlink 1 (MHz)", "DL 1 Decoded"),
+      dl2: mkFreqCell(row, "Downlink 2 (MHz)", "DL 2 Decoded"),
+      dl3: mkFreqCell(row, "Downlink 3 (MHz)", "DL 3 Decoded"),
+      decoded: mkVerifCell(row, "Decoded"),
+      neighborCell: mkVerifCell(row, "Neighbor Cell Discovery"),
+      sms: mkVerifCell(row, "Spectrum Management System"),
+      location: {
+        text: row["Longetude"] ? `${row["Longetude"]}, ${row["Latitude"]}` : "",
+        link: row["Google Street View Link"],
+        color: row["Longetude"] ? Color.GREEN : Color.WHITE,
+      },
+      subscriberClass: mkCell(row, "Subscriber Class"),
+      lastDecodedDate: mkCell(row, "Last Decoded Date"),
+    };
+
+    return Object.values(obj);
+  });
+
+// console.log(rows);
+// console.log(tableData)
 ---
 
 <style lang="scss">
@@ -66,77 +165,125 @@ const renderBody = body.map((row) =>
     border: 1px solid;
     @include theme-any("border-color", "blockquote-before");
   }
+
+  th {
+    text-align: center;
+  }
+
+  .green {
+    background-color: #d9ead3;
+    @include dark() {
+      background-color: #27431e;
+    }
+  }
+  .red {
+    background-color: #f4cccc;
+    @include dark() {
+      background-color: #660000;
+    }
+  }
+  .yellow {
+    background-color: #fce5cd;
+    @include dark() {
+      background-color: #7f6000;
+    }
+  }
+  .gray {
+    background-color: $color-gray-100;
+    @include dark() {
+      background-color: $color-gray-800;
+    }
+  }
 </style>
 
 <div class="table-contianer">
   <table>
     <thead>
       <tr>
-        {
-          renderHead.map((heading) => {
-            return <th>{heading}</th>;
-          })
-        }
+        <th rowspan="2">LA</th>
+        <th rowspan="2">Name</th>
+        <th colspan="3">Downlinks (MHz)</th>
+        <th colspan="3">Verification</th>
+        <th rowspan="2">Location</th>
+        <th rowspan="2">Subscriber Class</th>
+        <th rowspan="2">Date Decoded</th>
+      </tr>
+      <tr>
+        <th>1</th>
+        <th>2</th>
+        <th>3</th>
+        <th>D</th>
+        <th>N</th>
+        <th>S</th>
       </tr>
     </thead>
     <tbody>
-      {
-        renderBody.map((row, rowIndex) => {
-          return (
-            <tr>
-              {row.map((cell, columnIndex) => {
-                if (columnIndex == coordinatesIndex && cell != "") {
-                  const coordinates = cell.split(", ");
-                  const urlFragment = `${coordinates[0]}%2C${coordinates[1]}`;
-                  return (
-                    <td>
+      {rows.map((row, rowIndex) => {
+        return (
+          <tr>
+            {row.map((cell, columnIndex) => {
+              // if (columnIndex == coordinatesIndex && cell != "") {
+              //   const coordinates = cell.split(", ");
+              //   const urlFragment = `${coordinates[0]}%2C${coordinates[1]}`;
+              //   return (
+              //     <td>
+              //       <a
+              //         class="revert-fancy-link"
+              //         href={
+              //           `https://www.google.com/maps/search/?api=1&query=` +
+              //           urlFragment
+              //         }
+              //       >
+              //         {cell}
+              //       </a>
+              //     </td>
+              //   );
+              // }
+              if (cell.link) {
+                return (
+                  <td class={cell.color}>
+                    <a class="revert-fancy-link" href={cell.link}>
+                      {cell.text}
+                    </a>
+                  </td>
+                );
+              }
+              if (cell.footnote) {
+                return (
+                  <td class={cell.color}>
+                    {cell.text}
+                    <sup>
                       <a
-                        class="revert-fancy-link"
-                        href={
-                          `https://www.google.com/maps/search/?api=1&query=` +
-                          urlFragment
-                        }
+                        href={"#user-content-fn-" + cell.footnote}
+                        aria-describedby="footnote-label"
                       >
-                        {cell}
+                        {/* Fuck HTML whitespace
+                         */}
+                        {cell.footnote}
+                        {/* Or actually, Fuck the ASTRO formatter for not considering
+                             HTML whitespace */}
                       </a>
-                    </td>
-                  );
-                }
-                if (columnIndex == locationIndex) {
-                  return (
-                    <td>
-                      {cell == "" ? "Unknown" : cell}{" "}
-                      {footnotes[rowIndex].map((number, index) => {
-                        return (
-                          <sup>
-                            <a
-                              href={"#user-content-fn-" + number}
-                              aria-describedby="footnote-label"
-                            >{/* Fuck HTML whitespace
-                              */}{number}{/* Or actually, Fuck the ASTRO formatter for not considering
-                             HTML whitespace */}</a>
-                          </sup>
-                        );
-                      })}
-                    </td>
-                  );
-                }
-                return <td>{cell}</td>;
-              })}
-            </tr>
-          );
-        })
-      }
+                    </sup>
+                  </td>
+                );
+              }
+              return <td class={cell.color}>{cell.text}</td>;
+            })}
+          </tr>
+        );
+      })}
     </tbody>
   </table>
 </div>
 <div class="container">
   <h2>Footnotes</h2>
-  <ol>
-    {
-      footnotesData.map((value) => {
-        return <li id={"user-content-fn-" + value[0]}>{value[1]}</li>;
-      })
-    }
+  <ol style="line-height: 2">
+    {footnotes.map((value, index) => {
+      return (
+        <li id={"user-content-fn-" + index}>
+          <p>{value}</p>
+        </li>
+      );
+    })}
   </ol>
 </div>
