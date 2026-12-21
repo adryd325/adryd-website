@@ -280,7 +280,7 @@ const rows = tableData
   <ol style="line-height: 2">
     {footnotes.map((value, index) => {
       return (
-        <li id={"user-content-fn-" + index}>
+        <li id={"user-content-fn-" + (index+1)}>
           <p>{value}</p>
         </li>
       );

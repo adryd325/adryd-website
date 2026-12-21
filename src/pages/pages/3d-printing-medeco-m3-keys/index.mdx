@@ -37,28 +37,30 @@ import ForeAftPins from './_fore_aft_pins.svg';
 how do i write this more interestingly
 */}
 
-This all starts when I get a text one evening from a friend of mine asking for 
-help copying their house key. They recently moved into a new place and their 
-landlord only gave them a single key. 
+I got a text one evening from a friend of mine asking for help copying their 
+house key. They recently moved into a new place and their landlord only gave 
+them a single key. 
 
-The landlord wouldn't respond to emails about getting a spare key, and they 
+Their landlord wouldn't respond to emails about getting a spare key, and they 
 couldn't get it copied at a locksmith becase its a Medeco key.
 
-**Medeco's whole selling point is having hard to copy keys.** A quick google search 
-on "how to copy medeco key" leads to 
+**Medeco's whole selling point is having hard to copy keys.** A quick google 
+search on "how to copy medeco key" leads to 
 [reddit](https://old.reddit.com/r/Locksmith/comments/1lv3kjl/where_could_i_get_a_copy_of_this_key_no_other/) 
 [threads](https://old.reddit.com/r/AskALocksmith/comments/y8fr16/medeco_keys/)
 of people writing paragraphs about how its hard to get Medeco keys copied.
 
 I figured I'd take on the challenge. I had recently been experimenting with
-metal 3D printing services and the tolerances were good enough that I could 
-probably pull this off.
+metal 3D printing services and the quality was good enough that I could 
+probably actually pull this off.
 
-\<insert some joke about being nerdsniped successfully>
+{/* insert some joke about being nerdsniped successfully (?) */}
 
-An additional challenge is that my friend lives a few hundred kilometers from me
-so taking a quick stop over to measure their key wasn't practical. I'd have to
-decode this from photos.
+Since my friend lives a few hundred kilometers from me, taking a quick stop over
+to measure their key isn't practical. I'd have to figure out how to decode this 
+from photos.
+
+{/* ^^ move this past the explaination of key control? */}
 
 ## What the fuck is a ~~kilometer~~ Key Control
 
@@ -103,10 +105,16 @@ None of these are measures strong enough to protect against autistic women
 
 There are 4 components we'll need to decode to copy a key
 
-1. Angles
-2. Spacing
-3. Side Bitting
-4. Depths
+1. Depths
+2. Angles
+3. Spacing
+4. Side Bitting
+
+### Depths
+
+Depths are the cuts you see on your every day edge-cut key. Just like in a 
+normal pin-tumbler lock the depths align pins to a sheer-line[^7]. Medeco keys have 
+6 possible depths[^4] and up to 6 cuts on a key.
 
 ### Angles
 
@@ -114,18 +122,19 @@ Angle cuts are Medeco's "special sauce". In a normal lock, pins will
 have a conular shape towards the center of a cut position. Medeco locks have 
 Chisel shaped pins that rotate to fit into the angular cuts on the key.
 
-// possible meme showcasing the pin shapes  
-// virgin conular pins  
+{/**  
+virgin conular pins  
 - boring and round
 - smooth, just like my brain
 - fits clumsily into any shape of cut
 - bare brass surface 
 
-// chad chisel pins  
+chad chisel pins  
 - sharp like a knife
 - false gates? i heard lock picking lawyer talk about those
-- cleverly falls into angle cuts
-- purely cosmetic shiny nickel plating
+- cleverly falls into angled cuts
+- a mostly cosmetic shiny nickel plating
+*/}
 
 <Angles class="ie-fallback=/pages/3d-printing-medeco-m3-keys/angles.png" />
 
@@ -171,14 +180,12 @@ Bitting Notation Table
 
 ### Side Bitting
 
-Medeco M3 is biaxial but with a new side bitting component. You may think that 
-this side bitting component Adds The Security. If so you have been Fooled by the
-security through obscurity demons! // unfunny
+Medeco M3 is biaxial but with a new side bitting component. 
 
 It's basically a little button in the lock gets pressed to a certain depth by 
 the side cut on the key. 
 
-(insert some kind of meme about shitty security being easily defeated)
+{/* explain how the mechanism actually works dumbass*/}
 
 My hypothesis is the side bitting was introduced as just another feature for 
 Medeco to patent and as such have key blank exclusivity for another 20 years.
@@ -194,12 +201,6 @@ The side bitting is milled from the factory.
   />
 <figure><a href="https://www.lockwiki.com/index.php/File:Medeco_M3_key.jpg"
 >Unannotated image from LockWiki</a></figure>
-
-### Depths
-
-Depths are the cuts you see on your normal key. Just like in a normal lock the
-depths align pins to a sheer-line. Medeco keys have 6 possible depths[^4] and up
-to 6 cuts on a key.
 
 ## Decoder
 
@@ -344,7 +345,7 @@ give them something to patent again._
 
 Ah, so you're a nerd and think this stuff is cool.
 If this sort of thing captivates your interest, you can read more about Medeco 
-keys on LockWiki //playfully insult the reader for being a nerd
+keys on LockWiki {/*playfully insult the reader for being a nerd*/}
 
 - https://www.lockwiki.com/index.php/Medeco_M3
 - https://www.lockwiki.com/index.php/Medeco_Biaxial
@@ -378,5 +379,13 @@ any more after the initial order. See page 12 of the Biaxial service manual.
 [^6]: I'm going to use this time that I have your attention to debunk some of 
 the comments on this thread! 
 
-nt on Fake letter on letterhead
+[^7]: Medeco cam locks don't actually have a sheer line like a traditional pin 
+tumbler lock. Because a pin tumbler mechanism usually doesn't fit in a cam lock, 
+and checking angles wouldn't work with a wafer lock mechanism, Medeco came up 
+with something entirely different for their cam lock line. Medeco cam locks use
+pins with holes drilled in them in a certain spot which when rotated to the 
+right angle *and* set to the right depth allows for a pin in the sidebar to fit 
+into the hole. Similar to the mechanism for rotation checking in Medeco pin 
+tumbler locks, the pegs of the sidebar being allowed to fit in the key pins 
+allows the sidebar to be depressed and the lock to rotate
 
